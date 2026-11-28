@@ -59,13 +59,17 @@ APPS = [
       ("Parties","Travelling together, ordering together. Group the seats once and stop asking twice."),
     ],
     faq=[
-      ("Which aircraft?","Any. You build the cabin once — rows, letters, cabins — and it stays built."),
+      ("Which aircraft?","Alaska's 737, First and Premium."),
       ("Does it need Wi-Fi?","No. Everything runs on the device, including the flight timer on your Lock Screen."),
       ("Is my airline okay with this?","It's a personal notepad, not a company system. It sends nothing anywhere."),
       ("Subscription?","No. $4.99 once."),
     ],
     privacy=[
       "Cloud Drink stores everything on your device only. It does not use iCloud, has no account, and makes no network requests.",
+      "Camera: used only when you tap Start Flight to photograph the airline app. The photo is read on your phone and never saved. Cloud Drink never asks for access to your photo library.",
+      "What's kept: only the words read from the photo, until you tap Use or Cancel. Last names are used to suggest parties, then thrown away.",
+      "Meal names: on iPhones with Apple Intelligence, a short name for a dish may be suggested by Apple's on-device model. Nothing leaves the phone.",
+      "Send Feedback: opens your Mail app with the app version, build, iOS version and iPhone model filled in. Nothing is sent unless you send it.",
       "The app contains no analytics, no advertising and no third-party SDKs.",
       "The Live Activity flight timer runs on your device and shows only the timer you started.",
       "Deleting the app deletes all of its data.",
@@ -369,13 +373,14 @@ def privacy():
     <p class="eyebrow" style="color:var(--text-muted)">Privacy policy</p>
     <h1 style="margin-top:12px">We can't read it. That's the design.</h1>
     <p>LenDew apps have no accounts and no servers. There is no LenDew database anywhere that holds your data, so there is nothing for us to sell, leak or hand over. What follows is the specific version of that promise for each app.</p>
-    <p class="muted">Effective 19 September 2026. Questions: <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.</p>
+    <p class="muted">Effective 28 November 2026. Questions: <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.</p>
     <div class="toc">{toc}</div>
     {secs}
     <h2>All apps</h2>
     <p>None of the apps contain analytics, advertising, tracking or third-party SDKs, and none collect data for any purpose. Where an app uses iCloud, the data is stored in your private iCloud database under Apple's <a href="https://www.apple.com/legal/privacy/">privacy policy</a>; LenDew has no access to it. Purchases and subscriptions are processed by Apple.</p>
     <p>If this policy changes, the date above changes with it, and the change will be described here.</p>
     <h3>Changes</h3>
+    <p><strong>28 November 2026</strong> — Cloud Drink: added how the camera, the words read from a photo, on-device meal names and Send Feedback work.</p>
     <p><strong>19 September 2026</strong> — Suspicious Pay: corrected to say trips and pay are stored on your device only (not in iCloud), that only schedule sharing uses iCloud, and that sunrise and sunset times send your approximate location to Open-Meteo. Removed references to importing roster PDFs, which the app no longer does.</p>
   </div>"""
     return page("Privacy · LenDew", body, desc="Privacy policy for Sus Spend, Cloud Drink, Sus Pay and LOSA: no account, no analytics, no server.", canonical=SITE+"/privacy.html")
