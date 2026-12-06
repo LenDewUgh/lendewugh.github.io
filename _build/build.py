@@ -91,7 +91,7 @@ APPS = [
       ("Take-home","401(k), ESPP and your last paycheck entered once, so you see roughly what lands."),
     ],
     faq=[
-      ("Is it out yet?","Not yet. This page goes live with the listing."),
+      ("Does it work on reserve?","Reserve pay is coming in the next update: reserve days, the $2.50 reserve rate, airport standby and your monthly guarantee."),
       ("What's free and what isn't?","Everything in the app today is free: calendar import, trip pay, weather and monthly summaries. First Class — automatic trip updates, delay pay and per diem that follows your actual times — is coming later at $2.99 a month. Features that are free now stay free."),
       ("Does it read my schedule?","Only the CrewSchedule calendar you pick, read-only, on your phone. Nothing is sent to LenDew or to Alaska."),
       ("How do I set it up?","Step by step in the Sus Pay guide — it's linked from the Support page."),
