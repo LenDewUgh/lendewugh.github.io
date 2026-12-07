@@ -79,7 +79,7 @@ APPS = [
     id="sus-pay", name="Sus Pay", store="Suspicious Pay",
     line="Check the roster against the paycheck.",
     head="Count the hours before they do.",
-    tag="Sus Pay reads the trips in your CrewSchedule calendar and estimates what each one should pay under the contract — trip pay, boarding, per diem and A position. Free. First Class, with automatic trip updates, is coming later.",
+    tag="Sus Pay reads the trips in your CrewSchedule calendar and estimates what each one should pay under the contract — trip pay, boarding, per diem, A position and reserve. Free. First Class, with automatic trip updates, is coming later.",
     price="Free", price_note="First Class coming soon, $2.99/month.",
     status="live", store_url="https://apps.apple.com/us/app/suspicious-pay/id6763399577",
     sub="Check the roster against the paycheck.",
@@ -87,12 +87,13 @@ APPS = [
     feats=[
       ("Import from your calendar","Trips come straight from your CrewSchedule calendar — legs, positions, layovers and TFP. No retyping the pairing."),
       ("Pay that shows its work","Base, boarding, per diem and A pay, each line labelled with the part of the contract it comes from."),
-      ("Honest about what's checked","Rules checked against real Alaska pay count toward your total. The rest are shown as not verified, or left out until they're right."),
+      ("Reserve pay","Reserve days, the $2.50 reserve rate, airport standby and your monthly guarantee. Open Sus Pay while your reserve days are on your calendar, and it counts them."),
+      ("Honest about what's built","Every line on a pay card counts toward your total. Rules that aren't built yet are left out rather than guessed."),
       ("Take-home","401(k), ESPP and your last paycheck entered once, so you see roughly what lands."),
     ],
     faq=[
-      ("Does it work on reserve?","Reserve pay is coming in the next update: reserve days, the $2.50 reserve rate, airport standby and your monthly guarantee."),
-      ("What's free and what isn't?","Everything in the app today is free: calendar import, trip pay, weather and monthly summaries. First Class — automatic trip updates, delay pay and per diem that follows your actual times — is coming later at $2.99 a month. Features that are free now stay free."),
+      ("Does it work on reserve?","Yes. Sus Pay saves each reserve day it sees on your calendar, counts your monthly guarantee, and asks whether a trip that lands on a reserve day is a reserve trip. The guide has the details."),
+      ("What's free and what isn't?","Everything in the app today is free: calendar import, trip pay, reserve, holiday and international pay, weather and monthly summaries. First Class — automatic trip updates, delay pay and per diem that follows your actual times — is coming later at $2.99 a month. Features that are free now stay free."),
       ("Does it read my schedule?","Only the CrewSchedule calendar you pick, read-only, on your phone. Nothing is sent to LenDew or to Alaska."),
       ("How do I set it up?","Step by step in the Sus Pay guide — it's linked from the Support page."),
       ("Can I get my data out?","PDF report, any month."),
@@ -288,7 +289,7 @@ def sus_pay_guide():
     <p class="eyebrow">Suspicious Pay · Guide</p>
     <h1 style="margin-top:12px">Set up Sus Pay, step by step.</h1>
     <p>About ten minutes, once. You'll need your iPhone, your Alaska email and password, and your last paycheck. Sus Pay estimates your pay from your own schedule — it's not your paycheck, it's how you check it.</p>
-    <div class="toc"><a href="#calendar">1 · Calendar</a><a href="#setup">2 · Pay setup</a><a href="#connect">3 · Connect</a><a href="#import">4 · Import</a><a href="#premium">5 · Premium</a><a href="#trades">Trades</a><a href="#reading">Reading your pay</a><a href="#help">Troubleshooting</a></div>
+    <div class="toc"><a href="#calendar">1 · Calendar</a><a href="#setup">2 · Pay setup</a><a href="#connect">3 · Connect</a><a href="#import">4 · Import</a><a href="#premium">5 · Premium</a><a href="#reserve">Reserve</a><a href="#trades">Trades</a><a href="#reading">Reading your pay</a><a href="#help">Troubleshooting</a></div>
 
     <h2 id="calendar">1. Put your work calendar on your iPhone</h2>
     <p>Sus Pay reads your trips from the CrewSchedule calendar that comes with your Alaska email. If you already see your trips in Apple's Calendar app, skip to step 2.</p>
@@ -332,6 +333,17 @@ def sus_pay_guide():
       <li>Set the multiplier to match your roster — 1.5×, 2×, 2.5× or 3×.</li>
     </ol>
 
+    <h2 id="reserve">On reserve?</h2>
+    <p>Sus Pay counts reserve pay: your reserve days, the $2.50 reserve rate, airport standby and your monthly guarantee.</p>
+    <p><strong>Open Sus Pay while your reserve days are on your calendar.</strong> Once you're assigned a trip, the calendar replaces the reserve day with the trip, so Sus Pay can only count a reserve day it has already seen. Opening the app now and then while you're on reserve is enough; it saves each day on its own.</p>
+    <p>When a trip lands on a reserve day, Sus Pay asks <strong>Is this a reserve trip?</strong></p>
+    <ul>
+      <li><strong>Yes</strong> — the trip is paid by reserve rules: the $2.50 on its leg credit, toward your guarantee.</li>
+      <li><strong>No</strong> — you picked it up or traded into it. It's paid like any other trip, and those days come off your guarantee.</li>
+      <li><strong>Not Now</strong> — it asks again the next time you open the app.</li>
+    </ul>
+    <p>The home card shows your reserve days for the month, your guarantee and your total. Airport standby is counted too.</p>
+
     <h2 id="trades">Traded, dropped or canceled a trip?</h2>
     <p>If a trip leaves your calendar before it starts, it shows under <strong>No longer on your schedule</strong> the next time you open the import screen. Tap it and pick what happened:</p>
     <ul>
@@ -342,13 +354,11 @@ def sus_pay_guide():
     <p>Once a trip has started, Sus Pay never offers to remove it — a trip that changes mid-sequence may be a reassignment, and the saved copy is your record of it.</p>
 
     <h2 id="reading">Reading your pay</h2>
-    <p>Every pay line is one of three kinds:</p>
     <ul>
-      <li><strong>In your total</strong> — checked against real Alaska pay and counted.</li>
-      <li><strong>Not verified</strong> — shown so you know to look, but left out of the total until real pay confirms it.</li>
-      <li><strong>Hidden</strong> — not right yet, so the app says nothing rather than something misleading.</li>
+      <li><strong>In your total</strong> — every line on a pay card counts toward your total.</li>
+      <li><strong>Left out for now</strong> — a few rules aren't built yet, such as over-duty on a reserve day, so the app leaves them out rather than guess.</li>
     </ul>
-    <p>That makes a total here the conservative one — more likely low than high. <strong>≡ → What's Included</strong> lists exactly what the app covers today. Our contract is complex, and more rules are on the way.</p>
+    <p>So a total here is more likely low than high. <strong>≡ → What's Included</strong> lists exactly what the app covers today. Our contract is complex, and more rules are on the way.</p>
     <p>Where Sus Pay and your pay disagree, treat it as a question to look into, not proof. Sus Pay doesn't file anything — if you find a shortfall, you claim it the way you always have. It isn't made by, affiliated with or endorsed by Alaska Airlines or AFA.</p>
 
     <h2 id="help">Troubleshooting</h2>
@@ -361,7 +371,7 @@ def sus_pay_guide():
     <h3>Something else looks wrong</h3>
     <p>Tap <strong>≡ → Feedback</strong> — it opens an email with your app version attached. Or write to <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a> with the trip number and what you expected to see.</p>
   </div>"""
-    return page("Sus Pay guide · LenDew", body, desc="Step-by-step setup for Suspicious Pay: connect your work calendar, set your seniority date, import trips and read your pay.", current="sus-pay", canonical=SITE+"/sus-pay-guide.html", icon="sus-pay")
+    return page("Sus Pay guide · LenDew", body, desc="Step-by-step setup for Suspicious Pay: connect your work calendar, set your seniority date, import trips, count reserve and read your pay.", current="sus-pay", canonical=SITE+"/sus-pay-guide.html", icon="sus-pay")
 
 def privacy():
     toc = "".join(f'<a href="#{a["id"]}">{e(a["store"])}</a>' for a in APPS)
