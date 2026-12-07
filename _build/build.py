@@ -83,13 +83,14 @@ APPS = [
     price="Free", price_note="First Class coming soon, $2.99/month.",
     status="live", store_url="https://apps.apple.com/us/app/suspicious-pay/id6763399577",
     sub="Check the roster against the paycheck.",
+    more='<p style="margin-top:24px"><a href="../sus-pay-features.html">Everything in Sus Pay today, feature by feature →</a></p>',
     shot_caption="July's take-home at the top, then every trip with its awarded credit, layovers and the pay it actually produced.",
     feats=[
       ("Import from your calendar","Trips come straight from your CrewSchedule calendar — legs, positions, layovers and TFP. No retyping the pairing."),
-      ("Pay that shows its work","Base, boarding, per diem and A pay, each line labelled with the part of the contract it comes from."),
+      ("Pay that shows its work","Base, boarding, per diem and A pay, plus holiday, international, Recurrent, company business and LOSA pay, each line labelled with the part of the contract it comes from."),
       ("Reserve pay","Reserve days, the $2.50 reserve rate, airport standby and your monthly guarantee. Open Sus Pay while your reserve days are on your calendar, and it counts them."),
       ("Honest about what's built","Every line on a pay card counts toward your total. Rules that aren't built yet are left out rather than guessed."),
-      ("Take-home","401(k), ESPP and your last paycheck entered once, so you see roughly what lands."),
+      ("Reports and take-home","Rainmaker and Pay Stub reports laid out like Alaska's, to read side by side. Enter 401(k), ESPP and your last paycheck once to see roughly what lands."),
     ],
     faq=[
       ("Does it work on reserve?","Yes. Sus Pay saves each reserve day it sees on your calendar, counts your monthly guarantee, and asks whether a trip that lands on a reserve day is a reserve trip. The guide has the details."),
@@ -249,7 +250,7 @@ def app_page(a):
   </div>
   <div class="wrap sec" {accent(a)}>
     <p class="eyebrow">What it does</p><h2>{e(a["sub"])}</h2>
-    <div class="feats">{feats}</div>
+    <div class="feats">{feats}</div>{a.get("more", "")}
   </div>
   <div class="wrap sec" {accent(a)}>
     <p class="eyebrow">Questions</p><h2>Before you buy.</h2>
@@ -282,6 +283,68 @@ def support():
     <p class="muted" style="margin-top:32px">LenDew is an independent studio. It isn't affiliated with any airline, and none of these apps are company systems.</p>
   </div>"""
     return page("Support · LenDew", body, desc="How to get help with Sus Spend, Cloud Drink, Sus Pay and LOSA.", canonical=SITE+"/support.html")
+
+def sus_pay_features():
+    def items(rows):
+        return "<ul>" + "".join(f"<li><strong>{e(h)}</strong> — {e(d)}</li>" for h, d in rows) + "</ul>"
+    trips = [
+      ("Calendar import", "trips, legs, positions, layovers and TFP, straight from your CrewSchedule calendar."),
+      ("Trip pay", "TFP at your pay step, boarding pay, per diem and A position pay."),
+      ("Minimum pay", "the contract's minimums, each rule on its own line."),
+      ("Premium", "add 1.5×, 2×, 2.5× or 3× to a trip by hand."),
+      ("Pay protected", "keep a canceled trip and see what a protected trip pays."),
+      ("Traded or dropped trips", "a trip that leaves your calendar before it starts is offered for removal, so it isn't counted twice."),
+    ]
+    reserve = [
+      ("Reserve days", "each reserve day Sus Pay sees on your calendar is saved toward your monthly guarantee."),
+      ("Reserve rate", "the $2.50 on a reserve trip's leg credit."),
+      ("Airport standby", "counted toward your guarantee."),
+      ("Reserve trips", "Sus Pay asks whether a trip on a reserve day is a reserve trip, and pays it to match."),
+    ]
+    extra = [
+      ("Holiday pay", "automatic 2× for July 4th, Thanksgiving, Christmas Eve, Christmas and New Year's Day."),
+      ("International pay", "$1.50 per TFP on legs into and out of the US."),
+      ("Recurrent training", "imports as one trip at 6.0 TFP a day."),
+      ("Company business and LOSA days", "imported with their own pay; LOSA days add 5.0 TFP of company business a day."),
+    ]
+    reports = [
+      ("Rainmaker report", "a PDF laid out like Alaska's Rainmaker, day by day, to compare line by line."),
+      ("Pay Stub report", "your month laid out like your pay stub, with the stub's own line names."),
+      ("Take-home", "401(k), ESPP and your last paycheck entered once, so you see roughly what lands."),
+      ("Monthly summary and layover weather", "the month at a glance, and the forecast where you're laying over."),
+      ("Share your schedule (beta)", "share your trips with up to 5 people. Free for now."),
+    ]
+    later = [
+      ("Automatic trip updates", "trips update when your calendar changes."),
+      ("Delay pay", "ground and block delays from real block times."),
+      ("Reassignment pay", "the 1.5× reassignment estimate when a trip is reassigned."),
+      ("Actual times", "when each leg really left and landed, with per diem, sit pay and holiday pay following them."),
+      ("Over-duty pay", "when your day runs past 12:30, the flying after it pays 2×, and 3× past 16 hours."),
+    ]
+    body = f"""
+  <div class="wrap doc" style="--accent:var(--app-sus-pay);--accent-txt:var(--app-sus-pay-txt)">
+    <p class="eyebrow">Suspicious Pay · Features</p>
+    <h1 style="margin-top:12px">Everything in Sus Pay today.</h1>
+    <p>Version 1.0.1, December 2026. Everything above Coming with First Class is in the app now, and free. Setting up? Start with the <a href="sus-pay-guide.html">Sus Pay guide</a>.</p>
+    <div class="toc"><a href="#trips">Trips and pay</a><a href="#reserve">Reserve</a><a href="#extra">Extra pay</a><a href="#reports">Reports and more</a><a href="#later">Coming with First Class</a></div>
+
+    <h2 id="trips">Trips and pay</h2>
+    {items(trips)}
+    <h2 id="reserve">Reserve</h2>
+    {items(reserve)}
+    <p>Open Sus Pay while your reserve days are on your calendar. The <a href="sus-pay-guide.html#reserve">guide</a> explains why.</p>
+    <h2 id="extra">Extra pay</h2>
+    {items(extra)}
+    <h2 id="reports">Reports and more</h2>
+    {items(reports)}
+
+    <h2 id="later">Coming with First Class</h2>
+    <p>Not in the app yet.</p>
+    {items(later)}
+
+    <p>A few rules aren't built yet, such as over-duty on a reserve day, so Sus Pay leaves them out rather than guess. Spot something missing? Tap <strong>≡ → Feedback</strong>, or write to <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.</p>
+  </div>"""
+    return page("Sus Pay features · LenDew", body, desc="Every feature in Suspicious Pay 1.0.1: calendar import, trip pay, reserve, holiday and international pay, Recurrent, LOSA, and Rainmaker and Pay Stub reports.", current="sus-pay", canonical=SITE+"/sus-pay-features.html", icon="sus-pay")
 
 def sus_pay_guide():
     body = f"""
@@ -420,7 +483,7 @@ def sitemap():
     """No <lastmod>: a build-time date would change on every run and make the
     output non-reproducible, and crawlers ignore a lastmod they can't trust."""
     urls = [SITE + "/"] + [f'{SITE}/apps/{a["id"]}.html' for a in APPS] + \
-           [SITE + "/support.html", SITE + "/sus-pay-guide.html", SITE + "/privacy.html"]
+           [SITE + "/support.html", SITE + "/sus-pay-guide.html", SITE + "/sus-pay-features.html", SITE + "/privacy.html"]
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -460,6 +523,7 @@ if __name__ == "__main__":
     for a in APPS: write(f"apps/{a['id']}.html", app_page(a))
     write("support.html", support())
     write("sus-pay-guide.html", sus_pay_guide())
+    write("sus-pay-features.html", sus_pay_features())
     write("privacy.html", privacy())
     write("404.html", not_found())
     write("sitemap.xml", sitemap())
