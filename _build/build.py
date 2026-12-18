@@ -24,10 +24,12 @@ APPS = [
     sub="You type it. Nobody reads it.",
     shot_caption="September on the Accounts tab — total spending, by category, then every account on one line.",
     feats=[
-      ("Accounts","Every account and card on one balance line, with subscriptions and recurring charges counted before they hit."),
-      ("Groups","A standing home group for the people you live with, and a trip group for the ones you don't. Settlement does the awkward math."),
+      ("Accounts","Every account and card on one balance line, with subscriptions and recurring charges counted before they hit. Save a business under more than one category when it sells you more than one thing."),
+      ("Pending & credits","Mark a charge pending and clear it the day it posts — switch it on in Settings. Card credits and refunds lower your spending instead of counting as income."),
+      ("Groups","A standing home group for the people you live with, and a trip group for the ones you don't. Groups know who's who, Home shows a badge when there's a payment to record, and settlement does the awkward math. Move a transaction to another group or trip and its share goes with it."),
       ("Trips","Bookings, attachments and an itinerary that knows what the week costs before the week starts."),
       ("Invest","Holdings tracked by hand, month over month, with a dashboard that doesn't try to sell you anything."),
+      ("Card perks · beta","A list of your credit card's perks that you keep yourself. The American Express Platinum's list is ready to add, or type in your own card's."),
     ],
     faq=[
       ("Why manual entry?","Typing the number is how you notice it. It also means the app never asks for a bank credential, because there is nothing to connect."),
@@ -55,8 +57,9 @@ APPS = [
     feats=[
       ("The seat map","Your cabin, your rows. Drag a passenger, tap a seat, see what's still owed."),
       ("The full pour","Cocktails, minis, mixers, ice, garnish, coffee and decaf — built the way it's actually asked for."),
-      ("Meals & preorders","Food inventory, preorders, and a reconciliation screen for when the count doesn't match."),
+      ("Meals & preorders","Food inventory, preorders, and a reconciliation screen for when the count doesn't match. Guest passing on the meal? Tap No Meal, same as No Drink, and whatever it held goes back on the count."),
       ("Parties","Travelling together, ordering together. Group the seats once and stop asking twice."),
+      ("Start Flight","Photograph the guest list in the airline's app and the seats fill in. The photo is read on your phone and never saved."),
     ],
     faq=[
       ("Which aircraft?","Alaska's 737, First and Premium."),
