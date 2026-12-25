@@ -106,6 +106,7 @@ APPS = [
       "Your trips, rates and pay history are stored on your device only. There is no account and no sign-in, and deleting the app deletes the data with it. Your pay is never uploaded anywhere.",
       "Calendar access is read-only and is used only to read the CrewSchedule calendar you pick. You can turn it off at any time in Settings.",
       "If you share your schedule, your trip names, dates and layover cities — never any pay — are stored in your own iCloud and shared through Apple's iCloud sharing with the people you invite, and only with them.",
+      "Other LenDew apps on the same iPhone: Sus Pay can leave a copy of your work schedule — trips, flights, layovers, duty times and TFP, never any pay — in a folder on your iPhone that only LenDew apps can open. It is written only once one of those apps is installed and you turn on its switch there. The copy never leaves the phone and is never uploaded; turning the switch off deletes it.",
       "Layover weather is fetched from Open-Meteo using an airport's latitude, longitude and date — nothing about you.",
       "Sunrise and sunset times use your own location, to about three kilometres, sent to that same service. It is not stored or shared.",
       "If a paid tier is offered later, it will be handled entirely by Apple through the App Store. LenDew never sees your payment details.",
