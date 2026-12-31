@@ -82,22 +82,22 @@ APPS = [
     id="sus-pay", name="Sus Pay", store="Suspicious Pay",
     line="Check the roster against the paycheck.",
     head="Count the hours before they do.",
-    tag="Sus Pay reads the trips in your CrewSchedule calendar and estimates what each one should pay under the contract — trip pay, boarding, per diem, A position and reserve. Free. First Class, with automatic trip updates, is coming later.",
+    tag="Sus Pay reads the trips in your CrewSchedule calendar and estimates what each one should pay under the contract — trip pay, boarding, per diem, A position and reserve. Free. First Class is coming soon.",
     price="Free", price_note="First Class coming soon, $2.99/month.",
     status="live", store_url="https://apps.apple.com/us/app/suspicious-pay/id6763399577",
     sub="Check the roster against the paycheck.",
     more='<p style="margin-top:24px"><a href="../sus-pay-features.html">Everything in Sus Pay today, feature by feature →</a></p>',
     shot_caption="July's take-home at the top, then every trip with its awarded credit, layovers and the pay it actually produced.",
     feats=[
-      ("Import from your calendar","Trips come straight from your CrewSchedule calendar — legs, positions, layovers and TFP. No retyping the pairing."),
+      ("Import from your calendar","Trips come straight from your CrewSchedule calendar — legs, positions, layovers and TFP. No retyping the pairing. Pull down to check for changes right away. Trips on the same days get an Overlaps tag, and a trip reissued under a new number is counted once."),
       ("Pay that shows its work","Base, boarding, per diem and A pay, plus holiday, international, Recurrent, company business and LOSA pay, each line labelled with the part of the contract it comes from."),
-      ("Reserve pay","Reserve days, the $2.50 reserve rate, airport standby and your monthly guarantee. Open Sus Pay while your reserve days are on your calendar, and it counts them."),
+      ("Reserve pay","Reserve days, the $2.50 reserve rate, airport standby and your monthly guarantee. Open Sus Pay while your reserve days are on your calendar, and it counts them. A reserve sick day comes off the guarantee and is paid as 5.0 TFP of sick leave."),
       ("Honest about what's built","Every line on a pay card counts toward your total. Rules that aren't built yet are left out rather than guessed."),
-      ("Reports and take-home","Rainmaker and Pay Stub reports laid out like Alaska's, to read side by side. Enter 401(k), ESPP and your last paycheck once to see roughly what lands."),
+      ("Reports and take-home","Rainmaker and Pay Stub reports laid out like Alaska's, to read side by side, with your trip notes on the Rainmaker report. Enter 401(k), ESPP and your last paycheck once to see roughly what lands."),
     ],
     faq=[
-      ("Does it work on reserve?","Yes. Sus Pay saves each reserve day it sees on your calendar, counts your monthly guarantee, and asks whether a trip that lands on a reserve day is a reserve trip. The guide has the details."),
-      ("What's free and what isn't?","Everything in the app today is free: calendar import, trip pay, reserve, holiday and international pay, weather and monthly summaries. First Class — automatic trip updates, delay pay and per diem that follows your actual times — is coming later at $2.99 a month. Features that are free now stay free."),
+      ("Does it work on reserve?","Yes. Sus Pay saves each reserve day it sees on your calendar, counts your monthly guarantee, and asks whether a trip that lands on a reserve day is a reserve trip. Reserve sick days follow the contract too. The guide has the details."),
+      ("What's free and what isn't?","Everything in the app today is free: calendar import, trip pay, reserve, holiday and international pay, weather and monthly summaries. First Class is coming soon at $2.99 a month. Features that are free now stay free."),
       ("Does it read my schedule?","Only the CrewSchedule calendar you pick, read-only, on your phone. Nothing is sent to LenDew or to Alaska."),
       ("How do I set it up?","Step by step in the Sus Pay guide — it's linked from the Support page."),
       ("Can I get my data out?","PDF report, any month."),
@@ -297,13 +297,18 @@ def sus_pay_features():
       ("Minimum pay", "the contract's minimums, each rule on its own line."),
       ("Premium", "add 1.5×, 2×, 2.5× or 3× to a trip by hand."),
       ("Pay protected", "keep a canceled trip and see what a protected trip pays."),
-      ("Traded or dropped trips", "a trip that leaves your calendar before it starts is offered for removal, so it isn't counted twice."),
+      ("Traded or dropped trips", "a trip that leaves your calendar before it starts is offered for removal, so it isn't counted twice. So is a traded trip that shares a flight with its replacement."),
+      ("Pull to refresh", "pull down on the trip list or a trip's page to check the calendar for changes right away. A small plane crosses the screen while it checks."),
+      ("Overlapping trips", "two trips on the same days get an Overlaps tag, so a trade or a change that left the old trip behind is easy to spot."),
+      ("Reissued trips", "when Alaska reissues a trip under a new number, Sus Pay reads it as the same trip instead of counting it twice."),
+      ("Sick days", "marked with a thermometer on the home screen and the trip card. They don't pay per diem."),
     ]
     reserve = [
       ("Reserve days", "each reserve day Sus Pay sees on your calendar is saved toward your monthly guarantee."),
       ("Reserve rate", "the $2.50 on a reserve trip's leg credit."),
       ("Airport standby", "counted toward your guarantee."),
       ("Reserve trips", "Sus Pay asks whether a trip on a reserve day is a reserve trip, and pays it to match."),
+      ("Reserve sick days", "each one comes off your monthly guarantee and is paid as 5.0 TFP of sick leave, so a month flown above the guarantee keeps it."),
     ]
     extra = [
       ("Holiday pay", "automatic 2× for July 4th, Thanksgiving, Christmas Eve, Christmas and New Year's Day."),
@@ -312,10 +317,11 @@ def sus_pay_features():
       ("Company business and LOSA days", "imported with their own pay; LOSA days add 5.0 TFP of company business a day."),
     ]
     reports = [
-      ("Rainmaker report", "a PDF laid out like Alaska's Rainmaker, day by day, to compare line by line."),
+      ("Rainmaker report", "a PDF laid out like Alaska's Rainmaker, day by day, to compare line by line. Trip notes show on it, marked with a note icon next to the trip number."),
       ("Pay Stub report", "your month laid out like your pay stub, with the stub's own line names."),
-      ("Take-home", "401(k), ESPP and your last paycheck entered once, so you see roughly what lands."),
+      ("Take-home", "401(k), ESPP and your last paycheck entered once, so you see roughly what lands. Trip Pay, Boarding and Per Diem match your trip cards and add up to Gross Pay."),
       ("Monthly summary and layover weather", "the month at a glance, and the forecast where you're laying over."),
+      ("Sunrise and sunset", "the background sky goes dark at sunset, and the times stay right in the evening."),
       ("Share your schedule (beta)", "share your trips with up to 5 people. Free for now."),
     ]
     later = [
@@ -329,7 +335,7 @@ def sus_pay_features():
   <div class="wrap doc" style="--accent:var(--app-sus-pay);--accent-txt:var(--app-sus-pay-txt)">
     <p class="eyebrow">Suspicious Pay · Features</p>
     <h1 style="margin-top:12px">Everything in Sus Pay today.</h1>
-    <p>Version 1.0.1, December 2026. Everything above Coming with First Class is in the app now, and free. Setting up? Start with the <a href="sus-pay-guide.html">Sus Pay guide</a>.</p>
+    <p>Version 1.0.3, December 2026. Everything above Coming with First Class is in the app now, and free. Setting up? Start with the <a href="sus-pay-guide.html">Sus Pay guide</a>.</p>
     <div class="toc"><a href="#trips">Trips and pay</a><a href="#reserve">Reserve</a><a href="#extra">Extra pay</a><a href="#reports">Reports and more</a><a href="#later">Coming with First Class</a></div>
 
     <h2 id="trips">Trips and pay</h2>
@@ -348,7 +354,7 @@ def sus_pay_features():
 
     <p>A few rules aren't built yet, such as over-duty on a reserve day, so Sus Pay leaves them out rather than guess. Spot something missing? Tap <strong>≡ → Feedback</strong>, or write to <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.</p>
   </div>"""
-    return page("Sus Pay features · LenDew", body, desc="Every feature in Suspicious Pay 1.0.1: calendar import, trip pay, reserve, holiday and international pay, Recurrent, LOSA, and Rainmaker and Pay Stub reports.", current="sus-pay", canonical=SITE+"/sus-pay-features.html", icon="sus-pay")
+    return page("Sus Pay features · LenDew", body, desc="Every feature in Suspicious Pay 1.0.3: calendar import, trip pay, reserve, holiday and international pay, Recurrent, LOSA, and Rainmaker and Pay Stub reports.", current="sus-pay", canonical=SITE+"/sus-pay-features.html", icon="sus-pay")
 
 def sus_pay_guide():
     body = f"""
@@ -391,6 +397,7 @@ def sus_pay_guide():
       <li>Tap <strong>Import</strong>. Each trip arrives with its legs, layovers, positions and TFP, and its pay underneath.</li>
     </ol>
     <p><strong>Import each trip before you fly it.</strong> If flying is taken away from a trip mid-sequence, the calendar simply stops showing it — only a copy saved beforehand remembers what you were scheduled to fly. Importing once the trip appears on your schedule keeps that record.</p>
+    <p><strong>Checking for changes:</strong> pull down on the trip list or a trip's page. Sus Pay checks the calendar right away, and a small plane crosses the screen while it does.</p>
 
     <h2 id="premium">5. Add premium, if the trip had it</h2>
     <p>The calendar doesn't show whether a trip is premium, so Sus Pay can't know.</p>
@@ -410,6 +417,8 @@ def sus_pay_guide():
       <li><strong>Not Now</strong> — it asks again the next time you open the app.</li>
     </ul>
     <p>The home card shows your reserve days for the month, your guarantee and your total. Airport standby is counted too.</p>
+    <h3>Sick on reserve</h3>
+    <p>Each reserve sick day comes off your monthly guarantee and is paid as 5.0 TFP of sick leave, so a month flown above the guarantee keeps it. Sick days, on reserve or not, don't pay per diem. They show a thermometer on the home screen and the trip card.</p>
 
     <h2 id="trades">Traded, dropped or canceled a trip?</h2>
     <p>If a trip leaves your calendar before it starts, it shows under <strong>No longer on your schedule</strong> the next time you open the import screen. Tap it and pick what happened:</p>
@@ -419,6 +428,8 @@ def sus_pay_guide():
       <li><strong>Keep for Now</strong> — not sure yet. Nothing changes, and it asks again next time.</li>
     </ul>
     <p>Once a trip has started, Sus Pay never offers to remove it — a trip that changes mid-sequence may be a reassignment, and the saved copy is your record of it.</p>
+    <p><strong>See an Overlaps tag?</strong> Two trips are on the same days, often because a trade or a change left the old trip behind. If the old trip shares a flight with its replacement, Sus Pay offers it for removal like any trip that left your schedule.</p>
+    <p><strong>Same trip, new number?</strong> When Alaska reissues a trip under a new number, Sus Pay reads it as the same trip and counts it once.</p>
 
     <h2 id="reading">Reading your pay</h2>
     <ul>
